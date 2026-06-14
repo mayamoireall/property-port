@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VAULT — Private Real Estate Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0B0E11; --surface:#14181D; --surface-2:#1B2026; --border:#262C33;
+    --text:#E8EAED; --muted:#8A929C; --gold:#D4A24E; --gold-bright:#E5B968;
+    --gold-soft:rgba(212,162,78,.12); --success:#3FB87A; --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .gold{color:var(--gold)}
+  .muted{color:var(--muted)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;
+    padding:12px 22px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.18s;white-space:nowrap}
+  .btn-primary{background:var(--gold);color:#0B0E11}
+  .btn-primary:hover{background:var(--gold-bright)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,14,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo .name{font-size:24px;font-weight:700;letter-spacing:.22em}
+  .logo .sub{font-size:9px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:84px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:60px;line-height:1.04;font-weight:600;letter-spacing:-.01em;margin:18px 0 20px}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .trust-row{display:flex;gap:22px;margin-top:34px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .trust-row span{display:flex;align-items:center;gap:7px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  /* locked portfolio card (signature) */
+  .pcard{background:linear-gradient(180deg,#161b21,#11151a);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+  .pcard .photo{height:190px;background:
+      radial-gradient(120% 120% at 70% 20%, rgba(212,162,78,.22), transparent 55%),
+      linear-gradient(160deg,#2a323b,#171c22);position:relative}
+  .pcard .badge{position:absolute;top:14px;left:14px;background:rgba(11,14,17,.7);border:1px solid var(--border);
+    color:var(--text);font-size:12px;padding:4px 10px;border-radius:6px}
+  .pcard .approx{position:absolute;bottom:14px;left:14px;background:rgba(11,14,17,.7);border:1px solid var(--border);
+    color:var(--muted);font-size:11px;padding:4px 10px;border-radius:6px;display:flex;gap:6px;align-items:center}
+  .pcard .body{padding:18px 20px 20px}
+  .pcard h3{font-size:18px;font-weight:600;margin-bottom:4px}
+  .pcard .loc{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .specs{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+  .price{font-size:22px;color:var(--gold);font-weight:700;font-family:'Cormorant Garamond',serif;letter-spacing:.01em}
+  .locked{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+  .locked .lh{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .locked ul{list-style:none;display:grid;gap:8px}
+  .locked li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+  .locked li .lk{filter:blur(.3px);opacity:.8}
+  .lockbar{background:var(--surface-2);border:1px solid var(--border);height:11px;border-radius:6px;flex:1;
+    position:relative;overflow:hidden}
+  .lockbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.04) 6px 12px)}
+  .req-btn{margin-top:14px;width:100%;justify-content:center}
+
+  /* sections */
+  section.block{padding:74px 0;border-top:1px solid var(--border)}
+  .sec-head{max-width:640px;margin-bottom:42px}
+  .sec-head h2{font-size:38px;font-weight:600;line-height:1.12;letter-spacing:-.01em;margin-top:12px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:16px}
+
+  /* problem/solution */
+  .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ps-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .ps-col h4{font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px;color:var(--muted)}
+  .ps-col.win h4{color:var(--gold)}
+  .ps-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);font-size:15px}
+  .ps-item:last-child{border-bottom:none}
+  .ps-item .mk{color:var(--muted);flex-shrink:0}
+  .ps-col.win .ps-item .mk{color:var(--gold)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;position:relative}
+  .step .num{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold);line-height:1;opacity:.85}
+  .step h4{font-size:17px;font-weight:600;margin:14px 0 8px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* features */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .feat .ic{width:42px;height:42px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+  .feat h4{font-size:17px;font-weight:600;margin-bottom:8px}
+  .feat p{font-size:14px;color:var(--muted)}
+  .soon{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);
+    border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+
+  /* trust */
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .trust-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;gap:16px}
+  .trust-card .ic{font-size:22px;color:var(--gold);flex-shrink:0}
+  .trust-card h4{font-size:16px;margin-bottom:6px}
+  .trust-card p{font-size:14px;color:var(--muted)}
+
+  /* pricing teaser */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;position:relative}
+  .plan.pop{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+  .plan .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0B0E11;
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+  .plan .pname{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .plan .pprice{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;margin:12px 0 2px}
+  .plan .pprice small{font-size:15px;color:var(--muted);font-family:'Inter'}
+  .plan .pmeta{font-size:13px;color:var(--muted);margin:8px 0 20px}
+
+  /* apply */
+  .apply{background:linear-gradient(180deg,#14181d,#0e1216);border:1px solid var(--border);border-radius:20px;
+    padding:48px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  .apply h2{font-size:34px;font-weight:600;line-height:1.14;margin-bottom:14px}
+  .apply p{color:var(--muted);font-size:15px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:13px;color:var(--muted)}
+  .field input,.field textarea{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;
+    padding:11px 13px;color:var(--text);font-family:inherit;font-size:14px}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .form-note{font-size:12px;color:var(--muted);margin-top:6px}
+  .toast{display:none;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold-bright);
+    padding:12px 16px;border-radius:9px;font-size:14px;margin-top:14px}
+  .toast.show{display:block}
+
+  /* footer */
+  footer{border-top:1px solid var(--border);padding:48px 0 30px;margin-top:0}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  .foot h5{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+  .foot a{display:block;font-size:14px;color:var(--muted);padding:5px 0}
+  .foot a:hover{color:var(--text)}
+  .foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:40px;padding:54px 0}
+    .hero h1{font-size:44px}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .ps-grid,.steps,.feat-grid,.trust-grid,.price-grid{grid-template-columns:1fr}
+    .apply{grid-template-columns:1fr;padding:30px}
+    .form-grid{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <div class="name serif">VAULT</div>
+      <div class="sub">Private Real Estate Network</div>
+    </div>
+    <nav class="nav-links">
+      <a href="#nasil">Nasıl Çalışır</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#guven">Güven</a>
+      <a href="#fiyat">Fiyatlandırma</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Giriş Yap</a>
+      <a href="#basvuru" class="btn btn-primary">Üyelik Başvurusu</a>
+    </div>
+    <button class="menu-btn" aria-label="Menü">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Davetle Üyelik · Doğrulanmış Profesyoneller</span>
+      <h1 class="serif">Kapalı portföyleriniz,<br><span class="gold">doğru kişide</span> kalsın.</h1>
+      <p class="lead">Luxury emlak profesyonelleri için kapalı portföy ağı. Tam adres, malik bilgisi ve belgeler — sizin onayınız olmadan görünmez.</p>
+      <div class="hero-cta">
+        <a href="#basvuru" class="btn btn-primary">Üyelik Başvurusu →</a>
+        <a href="#nasil" class="btn btn-ghost">Nasıl Çalıştığını Gör</a>
+      </div>
+      <div class="trust-row">
+        <span><i class="dot"></i> 256-bit SSL</span>
+        <span><i class="dot"></i> KVKK uyumlu</span>
+        <span><i class="dot"></i> Sadece doğrulanmış üyeler</span>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: locked portfolio card -->
+    <div class="pcard" aria-label="Örnek kapalı portföy kartı">
+      <div class="photo">
+        <span class="badge">Satılık · Villa</span>
+        <span class="approx">◎ Yaklaşık konum · 2.5 km</span>
+      </div>
+      <div class="body">
+        <h3>Yalıkavak'ta Deniz Manzaralı Özel Tasarım Villa</h3>
+        <div class="loc">Yalıkavak, Bodrum · Muğla</div>
+        <div class="specs"><span>⌂ 5+1</span><span>▢ 620 m²</span><span>◇ Arsa 900 m²</span><span>⚲ 4 araç</span></div>
+        <div class="price">64.500.000 TL</div>
+
+        <div class="locked">
+          <div class="lh">🔒 Kilitli bilgiler — erişim talebi ile açılır</div>
+          <ul>
+            <li><span class="lk">⊟</span> Tam Adres <div class="lockbar"></div></li>
+            <li><span class="lk">⊟</span> Malik & Telefon <div class="lockbar"></div></li>
+            <li><span class="lk">⊟</span> Tapu / Belgeler (PDF) <div class="lockbar"></div></li>
+          </ul>
+          <a href="#basvuru" class="btn btn-primary req-btn">🔓 Detay Talep Et</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="block" id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Problem · Çözüm</span>
+      <h2 class="serif">WhatsApp gruplarındaki karmaşayı kapalı bir ağa taşıyın.</h2>
+      <p>Dağınık paylaşım, kontrol kaybı ve yanlış kişiye ulaşma — hepsi tek bir kapalı sistemde çözülür.</p>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-col">
+        <h4>Bugün</h4>
+        <div class="ps-item"><span class="mk">✕</span> Portföyler gruplar arasında kayboluyor</div>
+        <div class="ps-item"><span class="mk">✕</span> "İlanım çalınır" korkusuyla bilgi paylaşılamıyor</div>
+        <div class="ps-item"><span class="mk">✕</span> Ciddi olmayan taleplerle vakit kaybı</div>
+      </div>
+      <div class="ps-col win">
+        <h4>VAULT ile</h4>
+        <div class="ps-item"><span class="mk">✓</span> Tek yerde, aranabilir kapalı portföy ağı</div>
+        <div class="ps-item"><span class="mk">✓</span> Katmanlı bilgi — gizli alanlar onayla açılır</div>
+        <div class="ps-item"><span class="mk">✓</span> Niyetli alıcı bilgisiyle gelen erişim talepleri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="block" id="nasil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Nasıl Çalışır</span>
+      <h2 class="serif">Dört adımda kontrollü paylaşım.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>İlanını ekle</h4><p>Açık ve gizli alanları ayır; ne görüneceğine sen karar ver.</p></div>
+      <div class="step"><div class="num">2</div><h4>Haritada yayınla</h4><p>Tam pin değil, yaklaşık konum dairesiyle bölgeni göster.</p></div>
+      <div class="step"><div class="num">3</div><h4>Talep al</h4><p>Niyetli alıcı bilgisiyle birlikte erişim talebi sana gelir.</p></div>
+      <div class="step"><div class="num">4</div><h4>Onayla ve eşleş</h4><p>Onayda gizli detaylar yalnızca o kişiye açılır.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="block" id="ozellikler">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Özellikler</span>
+      <h2 class="serif">Kapalı ağ için tasarlandı.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic">🔒</div><h4>Kapalı İlan Sistemi</h4><p>Her ilan iki katman: herkese açık özet ve onaya bağlı gizli detaylar.</p></div>
+      <div class="feat"><div class="ic">◎</div><h4>Harita Bazlı Keşif</h4><p>Yaklaşık konum dairesi; tam adres yalnızca onaydan sonra paylaşılır.</p></div>
+      <div class="feat"><div class="ic">✓</div><h4>Talep Onay Mekanizması</h4><p>Müşteri tipi, bütçe ve niyet bilgisiyle gelen talepleri onayla veya reddet.</p></div>
+      <div class="feat"><div class="ic">▤</div><h4>Belge & Fotoğraf Yönetimi</h4><p>Tapu ve belgeler kilitli kalır; signed link ile yalnızca onaylı kişiye açılır.</p></div>
+      <div class="feat"><div class="ic">✦</div><h4>AI Concierge ile İlan <span class="soon">Yakında</span></h4><p>WhatsApp mesajını yapıştır, alanlar otomatik dolsun.</p></div>
+      <div class="feat"><div class="ic">▦</div><h4>PDF Portföy Oluşturucu <span class="soon">Yakında</span></h4><p>Gizli/açık seçimiyle profesyonel portföy PDF'i üret.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="block" id="guven">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Güven & Gizlilik</span>
+      <h2 class="serif">Kapalı kulüp kalitesi.</h2>
+      <p>Herkesi almıyoruz. Üyelik başvuru ve doğrulamayla açılır.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card"><div class="ic">◈</div><div><h4>Doğrulanmış üyelik</h4><p>Yetki belgesi ve firma doğrulamasıyla admin onayı.</p></div></div>
+      <div class="trust-card"><div class="ic">🔒</div><div><h4>Katmanlı bilgi</h4><p>Gizli alanlar onaysız hiçbir koşulda görüntülenemez.</p></div></div>
+      <div class="trust-card"><div class="ic">◷</div><div><h4>Erişim logları</h4><p>Her talep ve onay kaydedilir; portföyün üzerinde kontrol sende.</p></div></div>
+      <div class="trust-card"><div class="ic">✕</div><div><h4>Mükerrer talep engeli</h4><p>Aynı ilana tekrar talep ve kendi ilanına talep engellenir.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TEASER -->
+<section class="block" id="fiyat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fiyatlandırma</span>
+      <h2 class="serif">İhtiyacına göre bir plan.</h2>
+      <p>Tüm planlarda 14 gün ücretsiz deneme. Fiyatlara KDV dahildir.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="pname">Basic</div>
+        <div class="pprice">2.500<small> TL/ay</small></div>
+        <div class="pmeta">1 aktif ilan · 3 aktif arayış</div>
+        <a href="#basvuru" class="btn btn-ghost" style="width:100%;justify-content:center">14 Gün Ücretsiz Dene</a>
+      </div>
+      <div class="plan pop">
+        <span class="tag">En Popüler</span>
+        <div class="pname gold">Pro</div>
+        <div class="pprice">5.000<small> TL/ay</small></div>
+        <div class="pmeta">3 aktif ilan · 15 arayış · AI Concierge</div>
+        <a href="#basvuru" class="btn btn-primary" style="width:100%;justify-content:center">14 Gün Ücretsiz Dene</a>
+      </div>
+      <div class="plan">
+        <div class="pname">Elite</div>
+        <div class="pprice">10.000<small> TL/ay</small></div>
+        <div class="pmeta">5+ aktif ilan · sınırsız arayış · Boost</div>
+        <a href="#basvuru" class="btn btn-ghost" style="width:100%;justify-content:center">14 Gün Ücretsiz Dene</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="block" id="basvuru">
+  <div class="wrap">
+    <div class="apply">
+      <div>
+        <span class="eyebrow">Üyelik Başvurusu</span>
+        <h2 class="serif">Ağa katılmak için başvurun.</h2>
+        <p>VAULT açık kayıt değildir. Başvurunuzu inceleyip doğrulama için sizinle iletişime geçiyoruz. Doğrulanmış profesyoneller, kapalı portföy ağına erişim kazanır.</p>
+      </div>
+      <div>
+        <div class="form-grid">
+          <div class="field"><label for="ad">Ad Soyad</label><input id="ad" type="text" placeholder="Adınız Soyadınız" /></div>
+          <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="+90 5xx xxx xx xx" /></div>
+          <div class="field"><label for="mail">E-posta</label><input id="mail" type="email" placeholder="ornek@firma.com" /></div>
+          <div class="field"><label for="firma">Firma</label><input id="firma" type="text" placeholder="Firma / Ofis adı" /></div>
+          <div class="field full"><label for="bolge">Uzmanlık Bölgesi</label><input id="bolge" type="text" placeholder="Örn. Bodrum, Çeşme, Bebek" /></div>
+          <div class="field full"><label for="mesaj">Mesaj (opsiyonel)</label><textarea id="mesaj" rows="3" placeholder="Portföyünüz ve beklentileriniz hakkında kısa not"></textarea></div>
+          <div class="field full">
+            <button class="btn btn-primary" style="justify-content:center" onclick="submitApply(event)">Başvuruyu Gönder</button>
+            <div class="form-note">Göndererek Kullanım Şartları ve KVKK Aydınlatma Metni'ni kabul etmiş olursunuz.</div>
+            <div class="toast" id="toast">✓ Başvurunuz alındı. Ekibimiz doğrulama için sizinle iletişime geçecek.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><div class="name serif" style="font-size:22px">VAULT</div><div class="sub">Private Real Estate Network</div></div>
+        <p class="muted" style="font-size:14px;margin-top:14px;max-width:280px">Doğrulanmış luxury emlak profesyonellerinin kapalı portföy ağı.</p>
+      </div>
+      <div><h5>Ürün</h5><a href="#nasil">Nasıl Çalışır</a><a href="#ozellikler">Özellikler</a><a href="#fiyat">Fiyatlandırma</a></div>
+      <div><h5>Şirket</h5><a href="#">Hakkımızda</a><a href="#basvuru">Üyelik Başvurusu</a><a href="#">İletişim</a></div>
+      <div><h5>Yasal</h5><a href="#">KVKK Aydınlatma</a><a href="#">Kullanım Şartları</a><a href="#">Gizlilik Politikası</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 VAULT. Tüm hakları saklıdır.</span>
+      <span>256-bit SSL · KVKK uyumlu</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function submitApply(e){
+    e.preventDefault();
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    ['ad','tel','mail','firma','bolge','mesaj'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    t.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+</script>
+</body>
+</html>

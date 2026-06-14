@@ -1,0 +1,89 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* VAULT design tokens (docs/03-frontend.md §1) */
+  --bg: #0b0e11;
+  --surface: #14181d;
+  --surface-2: #1b2026;
+  --border: #262c33;
+  --text: #e8eaed;
+  --text-muted: #8a929c;
+  --gold: #d4a24e;
+  --gold-bright: #e5b968;
+  --gold-soft: rgba(212, 162, 78, 0.12);
+  --success: #3fb87a;
+  --warning: #e0a23b;
+  --danger: #d9534f;
+  --radius: 12px;
+  --maxw: 1180px;
+
+  /* shadcn semantic tokens → VAULT mapping */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--gold);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold-soft);
+  --accent-foreground: var(--gold-bright);
+  --destructive: var(--danger);
+  --input: var(--surface-2);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text antialiased;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-serif-logo {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
+  .marketing-wrap {
+    @apply mx-auto w-full max-w-[var(--maxw)] px-6;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold;
+  }
+}
